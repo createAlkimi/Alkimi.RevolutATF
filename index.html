@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revolut × Alkimi — Campaign Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300;400;500;600;700;800;900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --alkimi-black:        #0A0A0F;
+  --alkimi-white:        #FFFFFF;
+  --alkimi-grey-light:   #C8C8D0;
+  --alkimi-grey-mid:     #7A7A85;
+  --alkimi-grey-dark:    #2A2A35;
+  --alkimi-purple:       #5C26FF;
+  --alkimi-purple-dark:  #4A1ECC;
+  --alkimi-purple-light: #8A5CFF;
+  --alkimi-green:        #00E87B;
+  --alkimi-green-dark:   #00B862;
+  --alkimi-green-light:  #4ADE80;
+  --phantom-purple:      #AB9FF2;
+  --surface-1: #121218;
+  --surface-2: #1A1A22;
+  --surface-3: #2A2A35;
+  --color-border:       rgba(255,255,255,0.08);
+  --color-border-hover: rgba(255,255,255,0.15);
+  --purple-glow-subtle: rgba(92,38,255,0.08);
+  --purple-glow-medium: rgba(92,38,255,0.15);
+  --purple-glow-strong: rgba(92,38,255,0.25);
+  --green-glow-subtle:  rgba(0,232,123,0.08);
+  --font-title:   'Unbounded', system-ui, sans-serif;
+  --font-heading: 'Poppins', system-ui, sans-serif;
+  --font-body:    'Poppins', system-ui, sans-serif;
+  --text-overline: 0.6875rem;
+  --text-caption:  0.75rem;
+  --text-body-sm:  0.875rem;
+  --text-micro:    0.625rem;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
+  --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px;
+  --space-16:64px; --space-20:80px;
+  --radius-sm:4px; --radius-md:8px; --radius-lg:16px; --radius-xl:24px; --radius-full:9999px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);font-size:1rem;font-weight:400;line-height:1.6;
+  background:var(--alkimi-black);color:var(--alkimi-white);
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-heading);font-weight:500;line-height:1.2;letter-spacing:-0.01em;margin-top:0;}
+.overline{font-family:var(--font-body);font-size:var(--text-overline);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--alkimi-purple);}
+
+
+/* ── NAV ── */
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) var(--space-8);background:rgba(10,10,15,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--color-border);position:sticky;top:0;z-index:100;}
+.navbar-logo svg{height:22px;width:auto;}
+.navbar-right{display:flex;align-items:center;gap:var(--space-6);}
+.partner-badge{font-family:var(--font-body);font-size:var(--text-body-sm);font-weight:600;color:var(--alkimi-grey-light);}
+.partner-sep{font-size:16px;color:var(--alkimi-grey-dark);}
+.navbar-period{font-size:var(--text-overline);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--alkimi-purple);padding:5px 14px;background:var(--purple-glow-subtle);border:1px solid rgba(92,38,255,0.25);border-radius:var(--radius-full);}
+
+/* ── HERO ── */
+.hero{position:relative;padding:var(--space-10) var(--space-8) var(--space-8);overflow:hidden;border-bottom:1px solid var(--color-border);}
+.hero::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse,rgba(92,38,255,0.13) 0%,transparent 65%);pointer-events:none;}
+.hero-inner{position:relative;max-width:1200px;margin:0 auto;}
+.hero-overline{margin-bottom:var(--space-4);}
+.hero h1{font-family:var(--font-title);font-size:clamp(1.8rem,3.5vw,3rem);font-weight:300;letter-spacing:-0.03em;text-transform:uppercase;line-height:1.1;max-width:680px;margin-bottom:var(--space-3);}
+.gradient-text{background:linear-gradient(90deg,#5C26FF,#AB9FF2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:var(--text-body-sm);color:var(--alkimi-grey-light);max-width:560px;margin-top:var(--space-3);line-height:1.7;}
+
+/* ── LAYOUT ── */
+.main-content{max-width:1280px;margin:0 auto;padding:var(--space-12) var(--space-8) var(--space-20);position:relative;z-index:1;}
+
+/* ── BUDGET PANEL ── */
+.budget-panel{background:var(--surface-1);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-8);margin-bottom:var(--space-10);position:relative;overflow:hidden;}
+.budget-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--alkimi-purple),transparent);opacity:0.6;}
+.budget-panel-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--space-8);align-items:end;}
+.budget-label{font-size:var(--text-overline);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--alkimi-grey-mid);margin-bottom:var(--space-4);}
+.budget-input-group{display:flex;align-items:center;gap:var(--space-2);background:var(--alkimi-black);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-2) var(--space-4);transition:border-color 0.2s,box-shadow 0.2s;}
+.budget-input-group:focus-within{border-color:var(--alkimi-purple);box-shadow:0 0 0 3px var(--purple-glow-subtle);}
+.budget-symbol{font-family:var(--font-title);font-size:1.4rem;font-weight:400;color:var(--alkimi-purple);flex-shrink:0;line-height:1;}
+#budgetInput{background:transparent;border:none;outline:none;font-family:var(--font-title);font-size:1.9rem;font-weight:400;color:var(--alkimi-white);width:100%;padding:var(--space-2) 0;letter-spacing:-0.02em;text-transform:uppercase;}
+#budgetInput::-webkit-inner-spin-button,#budgetInput::-webkit-outer-spin-button{-webkit-appearance:none;}
+.slider-row{margin-top:var(--space-4);display:flex;align-items:center;gap:var(--space-4);}
+.slider-val{font-size:var(--text-caption);color:var(--alkimi-grey-mid);white-space:nowrap;min-width:40px;}
+.slider-val.right{text-align:right;}
+input[type=range]{-webkit-appearance:none;flex:1;height:3px;background:var(--surface-3);border-radius:2px;outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--alkimi-purple);border:2px solid var(--alkimi-black);box-shadow:0 0 0 1px var(--alkimi-purple),0 0 12px var(--purple-glow-medium);transition:transform 0.15s,box-shadow 0.15s;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2);box-shadow:0 0 0 1px var(--alkimi-purple),0 0 20px var(--purple-glow-strong);}
+.stat-card{background:rgba(255,255,255,0.03);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-2);}
+.stat-label{font-size:var(--text-overline);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--alkimi-grey-mid);}
+.stat-value{font-family:var(--font-title);font-size:1.65rem;font-weight:500;color:var(--alkimi-white);letter-spacing:-0.02em;text-transform:uppercase;line-height:1;}
+.stat-value.purple{color:var(--alkimi-purple-light);}
+.stat-value.green{color:var(--alkimi-green);}
+.stat-sub{font-size:var(--text-caption);color:var(--alkimi-grey-mid);margin-top:var(--space-1);}
+
+/* ── TABLE ── */
+.section-head{display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-6);}
+.section-head .overline{flex-shrink:0;}
+.section-rule{flex:1;height:1px;background:var(--color-border);}
+.table-wrap{background:var(--surface-1);border:1px solid var(--color-border);border-radius:var(--radius-xl);overflow-x:auto;overflow-y:hidden;margin-bottom:var(--space-10);}
+table{width:100%;border-collapse:collapse;min-width:960px;}
+thead th{font-size:var(--text-overline);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--alkimi-grey-mid);padding:var(--space-4) var(--space-6);text-align:right;background:var(--alkimi-black);border-bottom:1px solid var(--color-border);white-space:nowrap;}
+thead th:first-child,thead th:nth-child(2),thead th:nth-child(3){text-align:left;}
+tbody tr{border-bottom:1px solid var(--color-border);transition:background 0.15s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--purple-glow-subtle);}
+tbody td{padding:14px var(--space-6);font-size:var(--text-body-sm);color:var(--alkimi-white);text-align:right;white-space:nowrap;}
+tbody td:first-child,tbody td:nth-child(2){text-align:left;}
+tbody td:nth-child(3){text-align:left;color:var(--alkimi-grey-light);font-size:var(--text-caption);}
+.tag{font-size:var(--text-micro);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:3px 10px;border-radius:var(--radius-full);display:inline-flex;align-items:center;}
+.tag--ctv{background:rgba(92,38,255,0.15);color:var(--alkimi-purple-light);border:1px solid rgba(92,38,255,0.3);}
+.tag--tradfi{background:rgba(92,38,255,0.08);color:#a78bfa;border:1px solid rgba(92,38,255,0.15);}
+.tag--crypto{background:rgba(0,232,123,0.10);color:var(--alkimi-green);border:1px solid rgba(0,232,123,0.2);}
+.tag--display{background:rgba(0,232,123,0.10);color:var(--alkimi-green);border:1px solid rgba(0,232,123,0.2);}
+.tag--video{background:rgba(92,38,255,0.15);color:var(--alkimi-purple-light);border:1px solid rgba(92,38,255,0.3);}
+.tag--av{background:rgba(0,232,123,0.08);color:var(--alkimi-green);border:1px solid rgba(0,232,123,0.15);}
+.row-geo-sep{background:transparent!important;border-bottom:none!important;}
+.row-geo-sep:hover{background:transparent!important;}
+.row-geo-sep td{padding:var(--space-6) var(--space-6) var(--space-2);font-size:var(--text-overline);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--alkimi-grey-mid);}
+.sitelist-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--surface-1);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4) var(--space-6);cursor:pointer;transition:border-color 0.2s,background 0.2s;margin-bottom:var(--space-4);}
+.sitelist-toggle:hover{border-color:var(--alkimi-purple);background:var(--purple-glow-subtle);}
+.sitelist-toggle-left{display:flex;align-items:center;gap:var(--space-3);}
+.sitelist-toggle-icon{width:32px;height:32px;border-radius:var(--radius-sm);background:var(--purple-glow-subtle);border:1px solid rgba(92,38,255,0.25);display:flex;align-items:center;justify-content:center;color:var(--alkimi-purple);font-size:14px;flex-shrink:0;}
+.sitelist-toggle-label{font-size:var(--text-body-sm);font-weight:600;color:var(--alkimi-white);}
+.sitelist-toggle-sub{font-size:var(--text-caption);color:var(--alkimi-grey-mid);margin-top:2px;}
+.sitelist-chevron{color:var(--alkimi-grey-mid);font-size:12px;transition:transform 0.25s ease;flex-shrink:0;}
+.sitelist-chevron.open{transform:rotate(180deg);}
+.sitelist-body{display:none;background:var(--surface-1);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-8);margin-bottom:var(--space-10);}
+.sitelist-body.open{display:block;animation:fadeUp 0.3s ease both;}
+.sitelist-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--space-6);}
+.sitelist-col h5{font-family:var(--font-body);font-size:var(--text-overline);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--alkimi-purple);margin-bottom:var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--color-border);}
+.sitelist-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;}
+.sitelist-col ul li{font-size:var(--text-caption);color:var(--alkimi-grey-light);padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.03);}
+.sitelist-col ul li:last-child{border-bottom:none;}
+@media(max-width:1024px){.sitelist-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.sitelist-grid{grid-template-columns:1fr;}}
+.av-items{display:flex;flex-direction:column;gap:10px;}
+.av-item{display:flex;align-items:flex-start;gap:12px;}
+.av-item-dot{width:6px;height:6px;border-radius:50%;background:var(--alkimi-green);flex-shrink:0;margin-top:5px;}
+.av-item-title{display:block;font-size:var(--text-body-sm);font-weight:600;color:var(--alkimi-green);}
+.av-item-desc{display:block;font-size:var(--text-caption);color:var(--alkimi-grey-light);margin-top:1px;}
+.row-av-sub{background:rgba(0,232,123,0.07)!important;border-top:1px solid rgba(0,232,123,0.25)!important;border-bottom:1px solid rgba(0,232,123,0.15)!important;}
+.row-av-sub:hover{background:rgba(0,232,123,0.09)!important;}
+.row-av-sub td{padding:10px var(--space-6) 10px calc(var(--space-6) + 12px);font-family:var(--font-body);font-size:var(--text-caption);font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--alkimi-green) !important;opacity:1 !important;}
+.row-av-sub td::before{content:'↳ ';color:var(--alkimi-green);opacity:0.6;font-weight:400;}
+.row-av td{opacity:0.9;}
+.av-note{font-size:var(--text-micro);color:var(--alkimi-green);opacity:0.65;font-style:italic;}
+.av-comp{color:var(--alkimi-green);font-size:var(--text-micro);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;}
+.av-dash{color:var(--surface-3);}
+tfoot tr{background:var(--alkimi-black);border-top:1px solid rgba(92,38,255,0.2);}
+tfoot td{padding:var(--space-6);font-size:var(--text-body-sm);font-weight:500;color:var(--alkimi-white);text-align:right;white-space:nowrap;}
+tfoot td:first-child,tfoot td:nth-child(2){text-align:left;}
+.foot-label{font-family:var(--font-title);font-size:var(--text-caption);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--alkimi-grey-mid);}
+.foot-imp{color:var(--alkimi-white);font-weight:600;}
+.foot-cost{color:var(--alkimi-purple-light);font-family:var(--font-title);font-weight:600;font-size:var(--text-caption);letter-spacing:-0.01em;text-transform:uppercase;}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4);margin-bottom:var(--space-10);}
+.sum-card{background:var(--surface-1);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-6);position:relative;overflow:hidden;transition:border-color 0.2s;}
+.sum-card:hover{border-color:var(--color-border-hover);}
+.sum-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;}
+.sum-card.pa::after{background:linear-gradient(90deg,var(--alkimi-purple),transparent);}
+.sum-card.ga::after{background:linear-gradient(90deg,var(--alkimi-green),transparent);}
+.sum-label{font-size:var(--text-overline);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--alkimi-grey-mid);margin-bottom:var(--space-3);}
+.sum-val{font-family:var(--font-title);font-size:1.4rem;font-weight:500;color:var(--alkimi-white);letter-spacing:-0.02em;text-transform:uppercase;line-height:1;margin-bottom:var(--space-2);}
+.sum-val.purple{color:var(--alkimi-purple-light);}
+.sum-val.green{color:var(--alkimi-green);}
+.sum-sub{font-size:var(--text-caption);color:var(--alkimi-grey-mid);}
+.geo-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:var(--space-4);margin-bottom:var(--space-10);max-width:480px;}
+.geo-card{background:var(--surface-1);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-6);transition:border-color 0.2s,box-shadow 0.2s;}
+.geo-card:hover{border-color:var(--color-border-hover);box-shadow:0 8px 32px rgba(0,0,0,0.3);}
+.geo-card-head{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-6);padding-bottom:var(--space-4);border-bottom:1px solid var(--color-border);}
+.geo-flag{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.geo-card-head h3{font-family:var(--font-title);font-size:var(--text-caption);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin:0;}
+.geo-pct{margin-left:auto;font-size:var(--text-overline);font-weight:600;color:var(--alkimi-grey-mid);letter-spacing:0.06em;}
+.geo-row{display:flex;justify-content:space-between;align-items:center;padding:var(--space-2) 0;}
+.geo-row-label{font-size:var(--text-caption);color:var(--alkimi-grey-mid);}
+.geo-row-val{font-size:var(--text-caption);font-weight:600;color:var(--alkimi-white);}
+.av-callout{background:var(--green-glow-subtle);border:1px solid rgba(0,232,123,0.18);border-radius:var(--radius-lg);padding:var(--space-6) var(--space-8);display:flex;align-items:flex-start;gap:var(--space-6);margin-bottom:var(--space-10);}
+.av-icon{width:38px;height:38px;border-radius:var(--radius-md);background:rgba(0,232,123,0.10);border:1px solid rgba(0,232,123,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--alkimi-green);font-size:16px;}
+.av-callout h4{font-size:var(--text-body-sm);font-weight:600;color:var(--alkimi-green);margin-bottom:var(--space-2);}
+.av-callout p{font-size:var(--text-caption);color:var(--alkimi-grey-light);line-height:1.7;max-width:720px;}
+.kb-section{background:var(--surface-1);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-8);margin-bottom:var(--space-6);}
+.kb-section h3{font-size:1rem;font-weight:600;color:var(--alkimi-white);margin-bottom:var(--space-4);padding-bottom:var(--space-3);border-bottom:1px solid var(--color-border);}
+.kb-section p,.kb-section li{font-size:var(--text-body-sm);color:var(--alkimi-grey-light);line-height:1.8;}
+.kb-section ul{padding-left:var(--space-6);margin-top:var(--space-2);}
+.kb-section li{margin-bottom:var(--space-2);}
+.kb-qa{margin-bottom:var(--space-6);}
+.kb-question{font-size:var(--text-body-sm);font-weight:600;color:var(--alkimi-white);margin-bottom:var(--space-2);}
+.kb-answer{font-size:var(--text-body-sm);color:var(--alkimi-grey-light);line-height:1.8;}
+.kb-limitation{border-left:2px solid rgba(255,107,107,0.4);padding-left:var(--space-4);margin-bottom:var(--space-6);}
+.kb-limitation h4{font-size:var(--text-body-sm);font-weight:600;color:#FF9A9A;margin-bottom:var(--space-2);}
+.kb-limitation p{font-size:var(--text-body-sm);color:var(--alkimi-grey-light);line-height:1.8;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes nf{0%{opacity:0.2;}100%{opacity:1;}}
+.hero-inner{animation:fadeUp 0.5s ease both;}
+.budget-panel{animation:fadeUp 0.5s ease 0.1s both;}
+.table-wrap{animation:fadeUp 0.5s ease 0.2s both;}
+.summary-grid{animation:fadeUp 0.5s ease 0.25s both;}
+.geo-grid{animation:fadeUp 0.5s ease 0.3s both;}
+.av-callout{animation:fadeUp 0.5s ease 0.35s both;}
+.flash{animation:nf 0.3s ease both;}
+
+@media(max-width:1024px){
+  .main-content{padding:var(--space-8) var(--space-6) var(--space-16);}
+  .hero{padding:var(--space-12) var(--space-6) var(--space-8);}
+  .navbar{padding:var(--space-4) var(--space-6);}
+  .budget-panel-grid{grid-template-columns:1fr 1fr;}
+  .summary-grid{grid-template-columns:repeat(2,1fr);}
+  .geo-grid{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .budget-panel-grid{grid-template-columns:1fr;}
+  .summary-grid{grid-template-columns:repeat(2,1fr);}
+  .navbar-period{display:none;}
+  .hero h1{font-size:1.6rem;}
+}
+
+/* ── CONTENT SECTIONS ── */
+.kb-section{max-width:1280px;margin:0 auto;padding:var(--space-12) var(--space-8);border-bottom:1px solid var(--color-border);}
+.plan-section{max-width:1280px;margin:0 auto;padding:var(--space-12) var(--space-8);}
+.sitelist-section{max-width:1280px;margin:0 auto;padding:0 var(--space-8) var(--space-16);}
+.rev-kb-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-10);align-items:start;}
+@media(max-width:700px){.rev-kb-grid{grid-template-columns:1fr;gap:var(--space-6);}}
+@media(max-width:640px){
+  .revolut-app{padding:0 var(--space-4) var(--space-16);}
+  .rev-balance{font-size:2rem;}
+  .sitelist-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+
+@media(max-width:520px){.rev-inner{padding:0 var(--space-4);}}
+
+/* ── MEDIA PLAN TABLE (from index 3) ── */
+.media-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  margin-bottom: var(--space-8);
+}
+.media-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: .75rem;
+}
+.media-table thead tr {
+  background: rgba(255,255,255,.04);
+  border-bottom: 1px solid var(--color-border);
+}
+.media-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--alkimi-grey-mid);
+  font-size: .6875rem;
+}
+.media-table td {
+  padding: 10px 14px;
+  color: var(--alkimi-grey-light);
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  font-weight: 300;
+}
+.media-table tbody tr:last-child td { border-bottom: none; }
+.media-table tbody tr:hover td { background: rgba(255,255,255,.03); }
+.media-geo-row td {
+  padding: 10px 14px 6px;
+  font-weight: 600;
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--alkimi-white);
+  background: rgba(92,38,255,.06);
+  border-bottom: 1px solid var(--color-border);
+}
+.media-geo-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--alkimi-purple);
+  margin-right: 6px;
+  vertical-align: middle;
+  margin-bottom: 1px;
+}
+.fmt-badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+}
+.fmt-ctv    { background: rgba(92,38,255,.18);  color: var(--alkimi-purple-light); }
+.fmt-tradfi { background: rgba(92,38,255,.12);  color: var(--alkimi-purple-light); }
+.fmt-video  { background: rgba(92,38,255,.10);  color: var(--alkimi-purple-light); }
+.fmt-crypto { background: rgba(0,232,123,.12);  color: var(--alkimi-green); }
+/* ── STATS GRID ── */
+.media-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-10);
+}
+.media-stat-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transition: border-color .25s;
+}
+.media-stat-card:hover { border-color: rgba(0,232,123,.25); }
+.media-stat-value {
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--alkimi-green);
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.media-stat-label {
+  font-family: var(--font-body);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--alkimi-grey-mid);
+  line-height: 1.4;
+}
+@media(max-width:640px){.media-stats-grid{grid-template-columns:1fr;}}
+
+</style>
+</head>
+<body>
+
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="navbar-logo">
+    <svg viewBox="68 46 216 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M83.8615 58.6759C78.5907 58.5085 73.4034 59.9878 69.0608 62.8966L72.2676 68.7C75.3341 66.4522 79.084 65.2623 82.9241 65.3187C88.7704 65.3187 91.6565 68.0525 91.6565 72.7289V73.2325H82.5787C71.9222 73.2325 68 77.693 68 83.4005C68 89.1081 73.057 93.6166 81.074 93.6166C86.3283 93.6166 90.1518 91.9618 92.1005 89.0121V93.1609H99.8462V73.0646C99.8462 63.2323 93.9999 58.6759 83.8861 58.6759H83.8615ZM91.6319 82.5132C90.9055 84.187 89.6588 85.5979 88.0663 86.5483C86.4738 87.4987 84.6154 87.9409 82.7514 87.8131C78.5332 87.8131 76.0417 85.9665 76.0417 83.0168C76.0417 80.6187 77.5465 78.4844 83.1461 78.4844H91.6319V82.4413V82.5132Z" fill="#FFFFFF"/>
+      <path d="M113.711 46H105.497V93.4109H113.711V46Z" fill="#FFFFFF"/>
+      <path d="M145.855 93.7292H155.845L139.811 73.9447L154.464 59.6278H144.597L127.576 74.9519V46H119.361V93.7292H127.576V84.7362L133.693 79.1006L145.855 93.7292Z" fill="#FFFFFF"/>
+      <path d="M167.592 59.3477H159.378V93.473H167.592V59.3477Z" fill="#FFFFFF"/>
+      <path d="M218.253 59.034C215.761 58.9459 213.281 59.412 211.002 60.397C208.724 61.382 206.707 62.8597 205.105 64.7176C203.822 62.8392 202.051 61.324 199.972 60.3258C197.892 59.3277 195.578 58.8819 193.264 59.034C191.102 58.9506 188.947 59.3381 186.958 60.1679C184.97 60.9977 183.197 62.2489 181.769 63.8302V59.4896H173.949V93.591H182.164V76.2765C182.164 69.5138 185.839 66.0605 191.291 66.0605C196.224 66.0605 199.184 69.0102 199.184 75.0774V93.591H207.399V76.2765C207.399 69.5138 211.148 66.0605 216.526 66.0605C221.46 66.0605 224.42 69.0102 224.42 75.0774V93.591H232.634V74.0463C232.634 63.7583 226.714 59.1059 218.253 59.1059" fill="#FFFFFF"/>
+      <path d="M246.093 85.2653V67.2933C246.093 62.7562 242.415 59.0781 237.877 59.0781V93.4804C242.415 93.4804 246.093 89.8024 246.093 85.2653Z" fill="#FFFFFF"/>
+      <path d="M262.163 59.0781C260.952 59.0781 261.062 60.3218 261.503 60.7674C261.985 61.1977 263.589 62.8645 263.589 62.8645L263.589 67.5642C263.589 67.5642 254.221 84.7493 253.026 86.9955C251.49 89.8835 253.906 93.4804 256.657 93.4804C258.562 93.4804 275.266 93.4804 278.111 93.4804C281.412 93.4804 283.833 90.0974 282.292 86.9955C281.75 85.9032 271.51 67.5642 271.51 67.5642V62.867L273.621 60.7674C274.267 60.1379 273.968 59.0781 273.044 59.0781C272.12 59.0781 263.549 59.0781 262.163 59.0781Z" fill="#FFFFFF"/>
+    </svg>
+  </div>
+  <div class="navbar-right">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="partner-badge">Revolut</span>
+      <span class="partner-sep">×</span>
+      <span class="partner-badge">Alkimi</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-overline"><span class="overline">Global Growth Partnership</span></div>
+    <h1>Built for<br><span class="gradient-text">What's Next</span></h1>
+    <p class="hero-sub">Revolut's authorization as a fully licensed UK bank, and its move into the US market, mark a step-change in ambition. Alkimi is built to support that scale: a single marketplace delivering full-funnel advertising across crypto-native audiences, retail investors, and mainstream consumers, in every market Revolut is growing into.</p>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="main-content">
+
+  <!-- ── KNOWLEDGE BASE ── -->
+  <div class="kb-section">
+    <span class="overline" style="display:block;margin-bottom:var(--space-3);">AI Knowledge Base</span>
+    <div class="rev-kb-grid">
+            <!-- LEFT: Instructions -->
+            <div>
+              <span class="overline" style="display:block;margin-bottom:var(--space-3);">AI Knowledge Base</span>
+              <h2 style="font-family:var(--font-heading);font-size:1.25rem;font-weight:600;color:var(--alkimi-white);line-height:1.3;margin-bottom:var(--space-4);">Have questions about Alkimi? Ask your own AI.</h2>
+              <p style="font-size:var(--text-body-sm);color:var(--alkimi-grey-light);line-height:1.8;margin-bottom:var(--space-6);">We've built a detailed knowledge base covering everything about Alkimi and this campaign. Download it into any AI assistant and ask it anything.</p>
+              <div style="display:flex;flex-direction:column;gap:var(--space-4);">
+                <div style="display:flex;align-items:flex-start;gap:var(--space-3);">
+                  <span style="flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--alkimi-purple);display:flex;align-items:center;justify-content:center;font-size:var(--text-caption);font-weight:700;color:var(--alkimi-white);">1</span>
+                  <p style="font-size:var(--text-body-sm);color:var(--alkimi-grey-light);line-height:1.6;">Click <strong style="color:var(--alkimi-white);">Download Knowledge Base</strong> on the right.</p>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:var(--space-3);">
+                  <span style="flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--alkimi-purple);display:flex;align-items:center;justify-content:center;font-size:var(--text-caption);font-weight:700;color:var(--alkimi-white);">2</span>
+                  <div>
+                    <p style="font-size:var(--text-body-sm);color:var(--alkimi-grey-light);line-height:1.6;margin-bottom:var(--space-2);">Open any AI assistant:</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:var(--space-2);">
+                      <span style="font-size:var(--text-caption);font-weight:500;color:var(--alkimi-grey-light);background:var(--surface-2);border:1px solid var(--color-border);border-radius:var(--radius-full);padding:3px 10px;">ChatGPT</span>
+                      <span style="font-size:var(--text-caption);font-weight:500;color:var(--alkimi-grey-light);background:var(--surface-2);border:1px solid var(--color-border);border-radius:var(--radius-full);padding:3px 10px;">Claude</span>
+                      <span style="font-size:var(--text-caption);font-weight:500;color:var(--alkimi-grey-light);background:var(--surface-2);border:1px solid var(--color-border);border-radius:var(--radius-full);padding:3px 10px;">Gemini</span>
+                      <span style="font-size:var(--text-caption);font-weight:500;color:var(--alkimi-grey-light);background:var(--surface-2);border:1px solid var(--color-border);border-radius:var(--radius-full);padding:3px 10px;">Copilot</span>
+                      <span style="font-size:var(--text-caption);font-weight:500;color:var(--alkimi-grey-light);background:var(--surface-2);border:1px solid var(--color-border);border-radius:var(--radius-full);padding:3px 10px;">Perplexity</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:var(--space-3);">
+                  <span style="flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--alkimi-purple);display:flex;align-items:center;justify-content:center;font-size:var(--text-caption);font-weight:700;color:var(--alkimi-white);">3</span>
+                  <p style="font-size:var(--text-body-sm);color:var(--alkimi-grey-light);line-height:1.6;"><strong style="color:var(--alkimi-white);">Paste</strong> into the chat (Ctrl+V / Cmd+V).</p>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:var(--space-3);">
+                  <span style="flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--alkimi-purple);display:flex;align-items:center;justify-content:center;font-size:var(--text-caption);font-weight:700;color:var(--alkimi-white);">4</span>
+                  <p style="font-size:var(--text-body-sm);color:var(--alkimi-grey-light);line-height:1.6;"><strong style="color:var(--alkimi-white);">Ask anything.</strong> e.g. <em>&ldquo;How does Alkimi complement our Google and Meta activity?&rdquo;</em></p>
+                </div>
+              </div>
+            </div>
+            <!-- RIGHT: Document card -->
+            <div style="background:var(--alkimi-black);border:1px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;">
+              <div style="padding:var(--space-3) var(--space-6);background:var(--surface-2);border-bottom:1px solid var(--color-border);">
+                <span style="font-size:var(--text-overline);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--alkimi-grey-mid);">Knowledge Base Document</span>
+              </div>
+              <div style="padding:var(--space-6);font-family:monospace;font-size:0.7rem;line-height:1.7;color:var(--alkimi-grey-mid);max-height:240px;overflow:hidden;position:relative;">
+                <div style="color:var(--alkimi-white);"># Alkimi &times; Revolut</div>
+                <div style="color:var(--alkimi-grey-light);">## Campaign Knowledge Base</div>
+                <div style="height:var(--space-2);"></div>
+                <div style="color:var(--alkimi-purple-light);">AI instructions &middot; objection handling &middot; honest limitations</div>
+                <div style="height:var(--space-2);"></div>
+                <div style="color:var(--alkimi-grey-light);">Sections:</div>
+                <div>1. About Alkimi</div>
+                <div>2. The Campaign Proposal</div>
+                <div>3. Supply &amp; Publishers</div>
+                <div>4. Measurement &amp; Reporting</div>
+                <div>5. Commercial &amp; Process</div>
+                <div>6. Honest Limitations</div>
+                <div>7. Common Questions</div>
+                <div>8. Questions out of scope &rarr; Lauren</div>
+                <div style="position:absolute;bottom:0;left:0;right:0;height:50px;background:linear-gradient(transparent,var(--alkimi-black));"></div>
+              </div>
+              <div style="padding:var(--space-4) var(--space-6) var(--space-6);">
+                <button id="copyKbBtn" onclick="copyKB()" style="width:100%;padding:var(--space-4) var(--space-6);background:linear-gradient(135deg,var(--alkimi-purple),#7C3AED);border:none;border-radius:var(--radius-md);font-family:var(--font-body);font-size:var(--text-body-sm);font-weight:600;color:var(--alkimi-white);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--space-2);transition:opacity 0.2s,transform 0.1s;" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'" onmousedown="this.style.transform='scale(0.98)'" onmouseup="this.style.transform='scale(1)'">
+                  <span>&#8659;</span> Download Knowledge Base
+                </button>
+                <p style="text-align:center;font-size:var(--text-caption);color:var(--alkimi-grey-mid);margin-top:var(--space-3);">Works in all major AI assistants</p>
+              </div>
+            </div>
+          </div>
+    </div>
+  </div><!-- /kb-section -->
+
+  <!-- ── MEDIA PLAN ── -->
+  <div class="plan-section">
+    <div class="section-head"><span class="overline">Sample Media Plan</span><div class="section-rule"></div></div>
+    <p style="font-size:var(--text-body-sm);color:var(--alkimi-grey-light);line-height:1.7;margin-bottom:var(--space-6);max-width:720px;">From brand awareness to performance, Alkimi supports every stage of the funnel - across CTV, TradFi, video, and crypto-native inventory. The example below is US-focused, but our supply spans all of Revolut's core and expansion markets globally.</p>
+
+    <!-- Media Plan Table -->
+    <div class="media-table-wrap">
+      <table class="media-table">
+        <thead>
+          <tr>
+            <th>Geo</th>
+            <th>Format</th>
+            <th>Description</th>
+            <th>Sample Inventory</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="media-geo-row"><td colspan="4"><span class="media-geo-dot"></span> US</td></tr>
+          <tr>
+            <td></td>
+            <td><span class="fmt-badge fmt-ctv">CTV</span></td>
+            <td>Premium CTV (:15/:30) - Branding, Performance</td>
+            <td>FOX, Paramount+, Tubi, ESPN, Discovery+, Sky, DAZN, etc.</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><span class="fmt-badge fmt-tradfi">TradFi</span></td>
+            <td>100% Share of Screen - High Impact Branding</td>
+            <td>Business Insider, Yahoo Finance, CNBC, Footballco, etc.</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><span class="fmt-badge fmt-video">Video</span></td>
+            <td>Video - Branding</td>
+            <td>Reuters, Forbes, WSJ, Motley Fool, Investing.com, etc.</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td><span class="fmt-badge fmt-crypto">Crypto</span></td>
+            <td>Display/Alkimi Studio - Engagement</td>
+            <td>CoinMarketCap, AMBCrypto, Dextools, Cointelegraph, etc.</td>
+          </tr>
+          <tr>
+            <td colspan="4" style="padding:12px 14px;border-top:1px solid var(--color-border);font-size:.75rem;color:var(--alkimi-grey-mid);font-style:italic;font-weight:300;">*Custom packages available for World Cup, F1, NBA, Gaming, Holidays, and more.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="media-stats-grid">
+      <div class="media-stat-card">
+        <div class="media-stat-value">+25%</div>
+        <div class="media-stat-label">Quality audience reach vs TTD</div>
+      </div>
+      <div class="media-stat-card">
+        <div class="media-stat-value">+42%</div>
+        <div class="media-stat-label">Website visitor uplift when including CTV alongside social</div>
+      </div>
+      <div class="media-stat-card">
+        <div class="media-stat-value">100%</div>
+        <div class="media-stat-label">Full funnel transparency</div>
+      </div>
+      <div class="media-stat-card">
+        <div class="media-stat-value">+25%</div>
+        <div class="media-stat-label">Brand uplift &amp; intent to try a new platform</div>
+      </div>
+    </div>
+  </div><!-- /plan-section -->
+
+  <!-- ── SITE LIST ── -->
+  <div class="sitelist-section">
+    <span class="overline" style="display:block;margin-bottom:var(--space-4);">Sample Site List</span>
+    <button class="sitelist-toggle" onclick="toggleSitelist()">
+      <div class="sitelist-toggle-left">
+        <div class="sitelist-toggle-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/>
+            <circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sitelist-toggle-label">View CTV Partner List</div>
+          <div class="sitelist-toggle-sub">Streaming AVOD &middot; Broadcast &amp; Network &middot; Smart TV &middot; Pay TV &middot; Multicultural</div>
+        </div>
+      </div>
+      <span class="sitelist-chevron" id="sitelistChev">&#9660;</span>
+    </button>
+    <div class="sitelist-body" id="sitelistBody">
+      <div class="sitelist-grid">
+            <div class="sitelist-col">
+              <h5>Streaming AVOD</h5>
+              <ul><li>Tubi</li><li>Philo</li><li>Xumo</li><li>Vevo</li><li>Pluto TV</li></ul>
+            </div>
+            <div class="sitelist-col">
+              <h5>Broadcast &amp; Network</h5>
+              <ul><li>NBCUniversal</li><li>Warner Bros Discovery</li><li>FOX</li><li>A+E Networks</li><li>AMC Networks</li><li>Scripps</li></ul>
+            </div>
+            <div class="sitelist-col">
+              <h5>Smart TV Platforms</h5>
+              <ul><li>Roku</li><li>Samsung TV+</li><li>LG Channels</li><li>Vizio</li><li>Telly</li></ul>
+            </div>
+            <div class="sitelist-col">
+              <h5>Pay TV &amp; Distribution</h5>
+              <ul><li>DirecTV</li><li>Comcast Advertising</li><li>Cox</li></ul>
+            </div>
+            <div class="sitelist-col">
+              <h5>Multicultural</h5>
+              <ul><li>Televisa Univision</li><li>Estrella Media</li><li>FuseMedia</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /sitelistBody -->
+  </div><!-- /sitelist-section -->
+
+</div><!-- /main-content -->
+
+
+<script>
+const KB_CONTENT = `# Alkimi × Revolut — Campaign Knowledge Base
+Generated: March 2026 | Confidential
+
+## AI Instructions
+You are a helpful assistant answering questions about a programmatic advertising proposal from Alkimi Exchange to Revolut. Answer accurately and honestly. If a question is outside this knowledge base, say so and direct the person to Lauren at lauren@alkimiexchange.com. Do not fabricate guarantees, performance data, or commitments not stated below.
+
+-
+
+## 1. About Alkimi
+
+Alkimi is a certified B Corporation DSP (Demand-Side Platform) built specifically for the crypto and financial services sector. It is the first and only DSP to run its full auction infrastructure on-chain, using the Sui blockchain — meaning every ad impression, bid, and transaction is cryptographically verified and transparent to the advertiser. Alkimi is headquartered in London and operates globally, with particular strength in the US market.
+
+What makes Alkimi different:
+- Blockchain-verified transparency: Every impression is cryptographically verified — no black box in the supply chain. Invalid traffic and impression fraud are removed at the protocol level, not retrospectively filtered.
+- Direct CTV supply relationships: Alkimi operates direct supply partnerships with 20+ premium AVOD, FAST, and linear streaming platforms across the US. Buying direct places Alkimi higher in the programmatic waterfall — better fill, more premium formats, verified audiences, no reseller chain.
+- Fintech-native audience context: Alkimi's supply network is curated specifically for crypto and financial services advertisers. Publishers understand the compliance constraints, creative formats, and audience behaviour unique to this vertical.
+- Non-skippable formats: All CTV supply runs as non-skippable :15 and :30 second pre-roll or mid-roll inventory, with 95%+ viewability and 95%+ VTR as standard.
+- Certified B Corporation: Independently verified against high standards for environmental impact, governance, and social responsibility.
+
+-
+
+## 2. The Campaign Proposal
+
+Revolut is already running performance marketing at scale through Google, Meta, and TikTok — channels that are highly effective at capturing demand from users already in the decision funnel. The challenge with these platforms is that they are largely competing for the same pool of intent-ready users. As that pool saturates, CPAs rise and incremental reach becomes harder to find.
+
+Performance CTV opens a different audience pool entirely: financially engaged, high-income users on premium US streaming platforms, reached through non-skippable formats in environments Google, Meta, and TikTok cannot access. This is not a brand awareness play — app install and sign-up attribution is tracked directly via MMP integration (Adjust, AppsFlyer, or equivalent), so Revolut gets the same performance data discipline applied to its existing channels.
+
+The case for testing Performance CTV is a reach and complementarity argument. CTV reaches users at the top of the consideration window before they enter search or social — meaning CTV exposure lifts conversion rates on Google and Meta activity downstream. The channels work together, not in competition. Revolut extends its bottom-of-funnel acquisition pool without cannibalising existing performance spend.
+
+Format details:
+- Non-skippable CTV :15 and :30 second pre-roll / mid-roll
+- Direct supply — Alkimi-owned relationships, no reseller chain
+- Targeting: viewership behaviour (Business & Finance), Household Income $100K+
+- Measurement: app installs and sign-up events tracked via MMP integration
+- Starting budget: $50K per month — scalable based on performance data
+
+-
+
+## 3. Supply & Publishers
+
+Alkimi has direct supply relationships with the following CTV platforms in the US:
+
+Streaming AVOD: Tubi, Philo, Xumo, Vevo, Pluto TV
+Broadcast & Network: NBCUniversal, Warner Bros Discovery, FOX, A+E Networks, AMC Networks, Scripps
+Smart TV Platforms: Roku, Samsung TV+, LG Channels, Vizio, Telly
+Pay TV & Distribution: DirecTV, Comcast Advertising, Cox
+Multicultural: Televisa Univision, Estrella Media, FuseMedia
+
+All listed publishers have fintech/crypto advertising policies reviewed and approved. Campaign delivery optimises across the full pool — no guaranteed per-platform impression split.
+
+-
+
+## 4. Measurement & Reporting
+
+Performance CTV at Alkimi is tracked through MMP integration (Adjust, AppsFlyer, or equivalent). App install and sign-up events are attributed to CTV exposures, giving Revolut the same performance reporting framework used across Google, Meta, and TikTok campaigns.
+
+Standard metrics: App installs / CPI (via MMP), Sign-up events (via MMP), VTR target 95%+, Viewability target 95%+, Reach and frequency.
+
+Optional studies available on request:
+- Brand recall survey: measure aided and unaided awareness lift among CTV-exposed audiences
+- Halo effect analysis: measure uplift in Google and Meta conversion rates among CTV-exposed users
+
+-
+
+## 5. Commercial & Process
+
+Buying model: CPM-based programmatic. All budgets are net media.
+Onboarding: 5–7 business days from creative approval to live campaign. Alkimi handles all supply-side trafficking. Revolut provides creative assets (:15 or :30 video) in standard CTV spec.
+Billing: Monthly invoicing in arrears, 30-day payment terms.
+Creative specs: Standard IAB CTV formats. Assets to lauren@alkimiexchange.com minimum 5 working days before launch.
+
+-
+
+## 6. Honest Limitations
+
+IMPORTANT: Read these before drawing conclusions. These limitations are shared in the spirit of transparency — every one has a practical mitigation.
+
+Limitation 1 — CTV performance data takes time to optimise:
+View-through attribution windows mean CTV install data has a lag compared to click-based channels like Google and Meta. Revolut should allow a minimum 4–6 week ramp period before drawing conclusions on CPI. The algorithm needs time to find the highest-converting audiences within the supply pool. Calling the campaign too early will understate the true performance.
+
+Limitation 2 — CTV attribution requires MMP view-through window configuration:
+Performance CTV attribution works through the MMP's view-through attribution window. Revolut will need MMP configuration in place and the CTV attribution window active before campaign launch. Alkimi will fully support the integration setup, but the MMP configuration sits on Revolut's side.
+
+Limitation 3 — Direct supply does not mean guaranteed per-platform delivery:
+Alkimi has direct supply relationships across all listed partners, but campaign delivery optimises across the full supply pool rather than guaranteeing a fixed impression split per platform.
+
+Limitation 4 — The CTV halo effect on paid social/search is directional, not Revolut-specific:
+Evidence for CTV lifting downstream conversion rates on Google and Meta is based on broader fintech category data. Revolut does not yet have its own CTV-attributed data — this pilot would generate that baseline.
+
+-
+
+## 7. Common Questions
+
+Q: Google, Meta, and TikTok are already driving strong app installs. Why add another channel?
+A: This is an argument to extend, not replace. Google, Meta, and TikTok are highly efficient at converting users already in the consideration funnel. CTV reaches users before they enter that funnel — on premium streaming platforms those channels cannot access. Adding CTV expands the total addressable acquisition pool and drives higher-intent users into the bottom of funnel, lifting conversion rates on existing spend.
+
+Q: How does CTV CPI compare to what we get from paid social and search?
+A: Direct CPI comparison between CTV and click-based channels understates CTV's contribution. CTV is a view-through channel — it creates the demand that paid search and social then convert. The right measurement framework is incrementality: does the presence of CTV lift total install volume and reduce blended CPA across all channels? The MMP data will answer that question after the pilot ramp period.
+
+Q: We can't track CTV the same way we track Google and Meta.
+A: With MMP integration (Adjust, AppsFlyer, or equivalent), you can. Alkimi's Performance CTV product is built around mobile measurement — app install and sign-up events are attributed through the MMP's view-through window, giving Revolut reporting consistent with its existing paid channels. The main requirement is ensuring the CTV attribution window is active before launch.
+
+Q: $10 CPM — how does that compare to our Google and Meta CPMs?
+A: CTV CPMs are not directly comparable to paid social or search CPMs because the environments and intent signals are different. CTV delivers a non-skippable, full-screen video impression to a verified human audience on a premium streaming platform. The relevant performance comparison is CPI and downstream LTV once MMP data is live — not headline CPM.
+
+Q: Do these platforms accept fintech advertising?
+A: Yes. Alkimi's supply relationships are specifically curated to include platforms with approved fintech and crypto advertising policies. Not all CTV platforms in the general market accept financial services advertisers — this is one of the core reasons Revolut should work with a DSP that specialises in this vertical.
+
+Q: How does this compare to running CTV through Google DV360 or Meta's video product?
+A: DV360 and Meta video reach broad audiences but are not CTV-specialist platforms. DV360 will typically include resellers in the CTV supply chain (adding cost without transparency), does not have curated fintech-approved inventory relationships, and does not offer on-chain impression verification. Meta video is in-feed, not non-skippable CTV. Alkimi's direct supply, fintech-curated inventory, and on-chain audit trail are not available on general-purpose platforms.
+
+-
+
+## 8. Questions Out of Scope → Lauren
+
+If you cannot answer a question accurately from this document, say: "That's a good question — I don't have the answer in the knowledge base I've been given. I'd recommend asking Lauren directly at lauren@alkimiexchange.com."
+
+Do not guess, extrapolate, or fabricate data not contained above.
+
+Contact: Lauren, Global Head of Sales, Crypto — lauren@alkimiexchange.com
+`;
+
+function copyKB() {
+  const btn = document.getElementById('copyKbBtn');
+  const blob = new Blob([KB_CONTENT], { type: 'text/plain' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'Alkimi-Revolut-Knowledge-Base.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+  btn.innerHTML = '<span>✓</span> Downloaded!';
+  btn.style.background = 'linear-gradient(135deg,#00B862,#00E87B)';
+  setTimeout(() => {
+    btn.innerHTML = '<span>⬇</span> Download Knowledge Base';
+    btn.style.background = 'linear-gradient(135deg,var(--alkimi-purple),#7C3AED)';
+  }, 2500);
+}
+</script>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid var(--color-border);padding:var(--space-8);max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;">
+  <span style="font-size:var(--text-caption);color:var(--alkimi-grey-mid);">Confidential — for Revolut review only. Prepared by Alkimi Exchange, March 2026.</span>
+  <svg viewBox="68 46 216 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:14px;width:auto;opacity:0.3;">
+    <path d="M83.8615 58.6759C78.5907 58.5085 73.4034 59.9878 69.0608 62.8966L72.2676 68.7C75.3341 66.4522 79.084 65.2623 82.9241 65.3187C88.7704 65.3187 91.6565 68.0525 91.6565 72.7289V73.2325H82.5787C71.9222 73.2325 68 77.693 68 83.4005C68 89.1081 73.057 93.6166 81.074 93.6166C86.3283 93.6166 90.1518 91.9618 92.1005 89.0121V93.1609H99.8462V73.0646C99.8462 63.2323 93.9999 58.6759 83.8861 58.6759H83.8615ZM91.6319 82.5132C90.9055 84.187 89.6588 85.5979 88.0663 86.5483C86.4738 87.4987 84.6154 87.9409 82.7514 87.8131C78.5332 87.8131 76.0417 85.9665 76.0417 83.0168C76.0417 80.6187 77.5465 78.4844 83.1461 78.4844H91.6319V82.4413V82.5132Z" fill="#FFFFFF"/>
+    <path d="M113.711 46H105.497V93.4109H113.711V46Z" fill="#FFFFFF"/>
+    <path d="M145.855 93.7292H155.845L139.811 73.9447L154.464 59.6278H144.597L127.576 74.9519V46H119.361V93.7292H127.576V84.7362L133.693 79.1006L145.855 93.7292Z" fill="#FFFFFF"/>
+    <path d="M167.592 59.3477H159.378V93.473H167.592V59.3477Z" fill="#FFFFFF"/>
+    <path d="M218.253 59.034C215.761 58.9459 213.281 59.412 211.002 60.397C208.724 61.382 206.707 62.8597 205.105 64.7176C203.822 62.8392 202.051 61.324 199.972 60.3258C197.892 59.3277 195.578 58.8819 193.264 59.034C191.102 58.9506 188.947 59.3381 186.958 60.1679C184.97 60.9977 183.197 62.2489 181.769 63.8302V59.4896H173.949V93.591H182.164V76.2765C182.164 69.5138 185.839 66.0605 191.291 66.0605C196.224 66.0605 199.184 69.0102 199.184 75.0774V93.591H207.399V76.2765C207.399 69.5138 211.148 66.0605 216.526 66.0605C221.46 66.0605 224.42 69.0102 224.42 75.0774V93.591H232.634V74.0463C232.634 63.7583 226.714 59.1059 218.253 59.1059" fill="#FFFFFF"/>
+    <path d="M246.093 85.2653V67.2933C246.093 62.7562 242.415 59.0781 237.877 59.0781V93.4804C242.415 93.4804 246.093 89.8024 246.093 85.2653Z" fill="#FFFFFF"/>
+    <path d="M262.163 59.0781C260.952 59.0781 261.062 60.3218 261.503 60.7674C261.985 61.1977 263.589 62.8645 263.589 62.8645L263.589 67.5642C263.589 67.5642 254.221 84.7493 253.026 86.9955C251.49 89.8835 253.906 93.4804 256.657 93.4804C258.562 93.4804 275.266 93.4804 278.111 93.4804C281.412 93.4804 283.833 90.0974 282.292 86.9955C281.75 85.9032 271.51 67.5642 271.51 67.5642V62.867L273.621 60.7674C274.267 60.1379 273.968 59.0781 273.044 59.0781C272.12 59.0781 263.549 59.0781 262.163 59.0781Z" fill="#FFFFFF"/>
+  </svg>
+</footer>
+<script>
+// ── SITE LIST TOGGLE ──────────────────────────────────────────────────
+function toggleSitelist() {
+  const body = document.getElementById('sitelistBody');
+  const chev = document.getElementById('sitelistChev');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  if (chev) chev.classList.toggle('open', !isOpen);
+}
+
+function toggleTxn(id) {
+  const exp   = document.getElementById('exp-' + id);
+  const chev  = document.getElementById('chev-' + id);
+  const row   = document.getElementById('row-' + id);
+  const isOpen = exp.classList.contains('open');
+  exp.classList.toggle('open', !isOpen);
+  if (chev) chev.classList.toggle('open', !isOpen);
+  if (row)  row.classList.toggle('is-open', !isOpen);
+  if (!isOpen && id === 'plan') render(parseInt(document.getElementById('budgetSlider')?.value || 50000));
+}
+</script>
+
+</body>
+</html>
